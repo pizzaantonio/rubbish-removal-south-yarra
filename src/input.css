@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .page-load {
+    animation: page-load 520ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-load {
+      animation: none;
+    }
+  }
+
+  @keyframes page-load {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
