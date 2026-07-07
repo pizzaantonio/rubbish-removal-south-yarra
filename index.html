@@ -1,921 +1,453 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hard Rubbish Collection South Yarra — Same-Day Rubbish Pickup</title>
-  <script>document.documentElement.classList.add('js');</script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Hard Rubbish Collection South Yarra | Rubbish Removal South Yarra</title>
+  <meta name="description" content="Hard Rubbish Collection South Yarra provides fast, affordable, and professional rubbish removal for homes, apartments, offices, builders, and commercial customers throughout South Yarra." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
   <style>
-    * { font-family: 'Inter', sans-serif; }
-
     :root {
       --green-deep: #14532d;
       --green-brand: #16a34a;
       --green-cta: #22c55e;
       --green-light: #dcfce7;
       --green-pale: #f0fdf4;
-      --charcoal: #111827;
-      --mid: #374151;
-      --muted: #6b7280;
       --off-white: #f9fafb;
     }
 
-    /* Pulse ring animation */
-    @keyframes pulseRing {
-      0% { transform: scale(1); opacity: 0.6; }
-      70% { transform: scale(1.5); opacity: 0; }
-      100% { transform: scale(1.5); opacity: 0; }
-    }
-    .pulse-ring::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulseRing 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
-      z-index: -1;
-    }
-
-    /* Service tile hover */
-    .service-tile:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
-    }
-    .service-tile { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-
-    /* Load size selector */
-    .load-option input[type="radio"]:checked + label {
-      border-color: var(--green-brand);
-      background: var(--green-light);
-      box-shadow: 0 0 0 2px var(--green-brand);
-    }
-    .load-option label { transition: all 0.15s ease; }
-
-    /* Star rating */
-    .stars { color: #FBBF24; }
-
-    /* Smooth scroll */
-    html { scroll-behavior: smooth; }
-
-    /* Mobile sticky bar */
-    @media (min-width: 768px) {
-      #mobileBar { display: none !important; }
-    }
-
-    /* ============ Entrance & scroll-reveal animations ============ */
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes scale-in {
-      from { opacity: 0; transform: scale(0.94); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-    @keyframes slide-in-left {
-      from { opacity: 0; transform: translateX(-36px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slide-in-right {
-      from { opacity: 0; transform: translateX(36px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes gentle-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    @keyframes hero-gradient-shift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    @keyframes shine-sweep {
-      0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
-      20% { opacity: 0.65; }
-      55% { opacity: 0.3; }
-      100% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
-    }
-    @keyframes handle-breathe {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.34); }
-      50% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
-    }
-
-    /* Scroll-driven reveals — progressive enhancement via CSS view() timelines.
-       Browsers without support simply play the animation once on load instead. */
-    .reveal-up, .reveal-scale, .reveal-left, .reveal-right {
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-      animation-fill-mode: both;
-      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-up    { animation-name: fade-up;        animation-duration: 0.8s; }
-    .reveal-scale { animation-name: scale-in;       animation-duration: 0.8s; }
-    .reveal-left  { animation-name: slide-in-left;  animation-duration: 0.8s; }
-    .reveal-right { animation-name: slide-in-right; animation-duration: 0.8s; }
-
-    /* Gentle stagger for direct children of a reveal group (cards, grid tiles, columns) */
-    .reveal-stagger > *:nth-child(1) { animation-delay: 0ms; }
-    .reveal-stagger > *:nth-child(2) { animation-delay: 90ms; }
-    .reveal-stagger > *:nth-child(3) { animation-delay: 180ms; }
-    .reveal-stagger > *:nth-child(4) { animation-delay: 270ms; }
-    .reveal-stagger > *:nth-child(5) { animation-delay: 360ms; }
-    .reveal-stagger > *:nth-child(6) { animation-delay: 450ms; }
-
-    /* One-time load-in for above-the-fold hero content */
-    .load-fade-up {
-      opacity: 0;
-      animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .load-in-1 { animation-delay: 0.05s; }
-    .load-in-2 { animation-delay: 0.18s; }
-    .load-in-3 { animation-delay: 0.31s; }
-    .load-in-4 { animation-delay: 0.44s; }
-    .load-in-5 { animation-delay: 0.57s; }
-    .load-fade-right {
-      opacity: 0;
-      animation: slide-in-right 0.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* JS-backed reveal fallback for smooth, reliable scroll reveals */
-    .js .reveal-up,
-    .js .reveal-scale,
-    .js .reveal-left,
-    .js .reveal-right {
-      animation: none;
-      opacity: 0;
-      transition:
-        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .js .reveal-up { transform: translateY(26px); }
-    .js .reveal-scale { transform: scale(0.95); }
-    .js .reveal-left { transform: translateX(-32px); }
-    .js .reveal-right { transform: translateX(32px); }
-    .js .reveal-up.is-visible,
-    .js .reveal-scale.is-visible,
-    .js .reveal-left.is-visible,
-    .js .reveal-right.is-visible {
-      opacity: 1;
-      transform: translate(0, 0) scale(1);
-    }
-    .js .reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
-    .js .reveal-stagger > *:nth-child(2) { transition-delay: 80ms; }
-    .js .reveal-stagger > *:nth-child(3) { transition-delay: 160ms; }
-    .js .reveal-stagger > *:nth-child(4) { transition-delay: 240ms; }
-    .js .reveal-stagger > *:nth-child(5) { transition-delay: 320ms; }
-    .js .reveal-stagger > *:nth-child(6) { transition-delay: 400ms; }
-
-    /* Micro-interactions */
-    .cta-pop {
-      position: relative;
-      overflow: hidden;
-      transform: translateZ(0);
-    }
-    .cta-pop::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 38%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
-      transform: translateX(-140%) skewX(-18deg);
-      pointer-events: none;
-    }
-    .cta-pop:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(20,83,45,0.18);
-    }
-    .cta-pop:hover::after {
-      animation: shine-sweep 0.85s ease-out;
-    }
-    .service-tile > div:first-child,
-    .load-option label,
-    .review-card {
-      will-change: transform;
-    }
-    .service-tile:hover > div:first-child {
-      transform: rotate(-4deg) scale(1.08);
-    }
-    .service-tile > div:first-child {
-      transition: transform 0.22s ease;
-    }
-    .load-option label:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(20,83,45,0.08);
-    }
-    .review-card {
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .review-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 14px 34px rgba(0,0,0,0.11);
-    }
-    /* Reduce motion */
-    @media (prefers-reduced-motion: reduce) {
-      .pulse-ring::before { animation: none; }
-      .reveal-up, .reveal-scale, .reveal-left, .reveal-right,
-      .load-fade-up, .load-fade-right {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-    }
-
-    /* Review card */
-    .review-card {
-      background: white;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-      flex: 0 0 300px;
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .gradient-hero {
-      position: relative;
-      isolation: isolate;
-      background: linear-gradient(135deg, #0f2117 0%, #14532d 42%, #166534 70%, #0f2117 100%);
-      background-size: 180% 180%;
-      animation: hero-gradient-shift 14s ease-in-out infinite;
-    }
-    .gradient-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.18;
       background:
-        linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.14) 42%, transparent 62%),
-        repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,0.05) 18px 19px);
-      transform: translateX(-12%);
-      animation: shine-sweep 8s ease-in-out infinite;
-    }
-    .gradient-hero > * {
-      position: relative;
-      z-index: 1;
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.24), transparent 32rem),
+        linear-gradient(135deg, #052e16 0%, #14532d 52%, #166534 100%);
     }
 
-    select option { color: #111827; }
+    .cta-pop {
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .cta-pop:hover {
+      transform: translateY(-1px);
+    }
+
+    .service-tile,
+    .review-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-tile:hover,
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+    }
+
+    .review-card {
+      border: 1px solid #f3f4f6;
+      border-radius: 1rem;
+      background: #ffffff;
+      padding: 1.5rem;
+    }
+
+    .reveal-up,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale,
+    .load-fade-up,
+    .load-fade-right {
+      animation: fade-up 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .load-fade-right {
+      animation-name: slide-in-right;
+    }
+
+    .load-in-1 { animation-delay: 0.05s; }
+    .load-in-2 { animation-delay: 0.15s; }
+    .load-in-3 { animation-delay: 0.25s; }
+    .load-in-4 { animation-delay: 0.35s; }
+    .load-in-5 { animation-delay: 0.45s; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slide-in-right {
+      from { opacity: 0; transform: translateX(32px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-up,
+      .reveal-left,
+      .reveal-right,
+      .reveal-scale,
+      .load-fade-up,
+      .load-fade-right {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-gray-900 antialiased">
 
-<!-- ============================================================
-     STICKY NAVIGATION
-============================================================ -->
-<header id="siteHeader" class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="flex items-center justify-between h-16">
-
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2 flex-shrink-0">
-        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:var(--green-brand)">
-          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+<header id="siteHeader" class="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex h-16 items-center justify-between">
+      <a href="#" class="flex flex-shrink-0 items-center gap-2">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg text-white" style="background:var(--green-brand)">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
-        </div>
-        <div class="leading-tight">
-          <div class="font-black text-base" style="color:var(--green-deep)">Hard Rubbish</div>
-          <div class="text-[10px] font-semibold uppercase tracking-widest text-gray-400" style="margin-top:-2px">South Yarra</div>
-        </div>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-base font-black" style="color:var(--green-deep)">Hard Rubbish</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-widest text-gray-400">South Yarra</span>
+        </span>
       </a>
 
-      <!-- Nav links — desktop -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
-        <a href="#" class="hover:text-green-700 transition-colors">Home</a>
-        <div class="group relative">
-          <a href="#services" class="inline-flex items-center gap-1 hover:text-green-700 transition-colors">
-            Services
-            <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-          </a>
-          <div class="invisible absolute left-0 top-full z-50 w-64 translate-y-2 rounded-xl border border-gray-100 bg-white p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-            <a href="#" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-green-700">General Rubbish Removal</a>
-            <a href="#" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-green-700">Furniture Removal</a>
-            <a href="#" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-green-700">Green Waste Removal</a>
-            <a href="#" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-green-700">E-Waste Disposal</a>
-            <a href="#" class="block rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-green-50 hover:text-green-700">Office Cleanouts</a>
-          </div>
-        </div>
-        <a href="#about" class="hover:text-green-700 transition-colors">About</a>
-        <a href="#contact" class="hover:text-green-700 transition-colors">Contact</a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-gray-600 lg:flex">
+        <a href="#" class="transition-colors hover:text-green-700">Home</a>
+        <a href="#services" class="transition-colors hover:text-green-700">Services</a>
+        <a href="#process" class="transition-colors hover:text-green-700">Process</a>
+        <a href="#pricing" class="transition-colors hover:text-green-700">Pricing</a>
+        <a href="#areas" class="transition-colors hover:text-green-700">Areas</a>
+        <a href="#faq" class="transition-colors hover:text-green-700">FAQ</a>
       </nav>
 
-      <!-- Right CTA group -->
-      <div class="flex items-center gap-3">
-        <a href="tel:0412345678" class="hidden sm:flex items-center gap-1.5 font-bold text-sm" style="color:var(--green-deep)">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
-          04 12 345 678
-        </a>
-        <a href="#quote" class="cta-pop px-4 py-2 rounded-lg text-sm font-bold text-white transition-all hover:brightness-110 active:scale-95" style="background:var(--green-cta);color:#14532d">
-          Get Free Quote
-        </a>
-      </div>
+      <a href="#quote" class="cta-pop rounded-lg px-4 py-2 text-sm font-bold transition-all hover:brightness-110 active:scale-95" style="background:var(--green-cta);color:#14532d">
+        Get Free Quote
+      </a>
     </div>
   </div>
 </header>
 
-
-<!-- ============================================================
-     HERO SECTION
-============================================================ -->
-<section class="gradient-hero pt-12 pb-16 px-4 sm:px-6 overflow-hidden">
-  <div class="max-w-7xl mx-auto">
-
-    <!-- Eyebrow -->
-    <div class="flex items-center gap-2 mb-5 load-fade-up load-in-1">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background:rgba(34,197,94,0.15);color:#86efac">
-        <span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block animate-pulse"></span>
-        Available Today · South Yarra
-      </span>
-    </div>
-
-    <div class="grid lg:grid-cols-2 gap-10 items-center">
-      <!-- Left: Copy -->
-      <div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight mb-5 load-fade-up load-in-2">
-          South Yarra's #1<br />
-          <span style="color:var(--green-cta)">Same-Day</span><br />
-          Rubbish Removal
-        </h1>
-        <p class="text-lg text-green-100 mb-8 max-w-md leading-relaxed load-fade-up load-in-3">
-          We show up fast, take everything, and leave your property spotless — all for a fair, upfront price. Trusted by 2,400+ Melbourne households.
-        </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-3 mb-8 load-fade-up load-in-4">
-          <a href="#quote" class="cta-pop flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-black text-base transition-all hover:brightness-110 active:scale-95 shadow-lg" style="background:var(--green-cta);color:#052e16">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Get Instant Quote
-          </a>
-          <a href="tel:0412345678" class="cta-pop flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-black text-base border-2 border-white text-white transition-all hover:bg-white hover:text-green-900 active:scale-95">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
-            Call Us — 04 12 345 678
-          </a>
-        </div>
-
-        <!-- Trust micro-signals -->
-        <div class="flex flex-wrap gap-4 load-fade-up load-in-5">
-          <span class="flex items-center gap-1.5 text-sm font-semibold text-green-200">
-            <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black" style="background:var(--green-cta);color:#052e16">✔</span>
-            Same-day available
-          </span>
-          <span class="flex items-center gap-1.5 text-sm font-semibold text-green-200">
-            <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black" style="background:var(--green-cta);color:#052e16">✔</span>
-            Fully insured
-          </span>
-          <span class="flex items-center gap-1.5 text-sm font-semibold text-green-200">
-            <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black" style="background:var(--green-cta);color:#052e16">✔</span>
-            No hidden fees
-          </span>
-        </div>
+<main>
+  <section class="gradient-hero overflow-hidden px-4 pb-16 pt-12 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <div class="mb-5 flex items-center gap-2 load-fade-up load-in-1">
+        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider" style="background:rgba(34,197,94,0.15);color:#86efac">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-green-400"></span>
+          Same-day bookings where available
+        </span>
       </div>
 
-      <!-- Right: Visual quote stack -->
-      <div id="quote" class="relative load-fade-right scroll-mt-24 space-y-4">
-        <div class="relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-2xl">
-          <img
-            src="assets/images/hero-rubbish-removal.jpg"
-            alt="Rubbish removal team loading furniture into a truck on a leafy South Yarra street"
-            width="1672"
-            height="941"
-            loading="eager"
-            fetchpriority="high"
-            class="h-56 w-full object-cover sm:h-64 lg:h-72"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-green-950/70 via-green-950/10 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 rounded-xl bg-white/95 p-4 shadow-lg backdrop-blur">
-            <p class="text-xs font-black uppercase tracking-widest" style="color:var(--green-brand)">Local Crew</p>
-            <p class="mt-1 text-sm font-bold leading-5 text-gray-900">Fast pickups for apartments, homes, offices, and end-of-lease clearouts.</p>
-          </div>
-        </div>
-
-        <form class="rounded-2xl border border-white/20 bg-white p-5 shadow-2xl sm:p-6">
-          <div class="mb-5">
-            <p class="text-xs font-black uppercase tracking-widest" style="color:var(--green-brand)">Free Quote</p>
-            <h2 class="mt-2 text-2xl font-black leading-tight text-gray-950">Tell us what needs clearing.</h2>
-            <p class="mt-2 text-sm leading-6 text-gray-500">Send the basics and our team will confirm pricing and availability.</p>
-          </div>
-          <div class="grid gap-3">
-            <div>
-              <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Name</label>
-              <input type="text" placeholder="Your name" class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
-            </div>
-            <div class="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Phone</label>
-                <input type="tel" placeholder="Phone number" class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Suburb</label>
-                <input type="text" placeholder="South Yarra" class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
-              </div>
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Service</label>
-              <select class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
-                <option value="">Select service...</option>
-                <option>General Rubbish Removal</option>
-                <option>Furniture Removal</option>
-                <option>Green Waste Removal</option>
-                <option>E-Waste Disposal</option>
-                <option>Office Cleanouts</option>
-              </select>
-            </div>
-            <button type="button" class="cta-pop mt-1 w-full rounded-xl py-3.5 text-sm font-black shadow-lg shadow-green-100 transition-all hover:brightness-110" style="background:var(--green-cta);color:#052e16">
-              Request My Quote →
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ============================================================
-     SERVICES SECTION
-============================================================ -->
-<section id="services" class="py-20 px-4 sm:px-6" style="background:var(--off-white)">
-  <div class="max-w-7xl mx-auto">
-    <div class="text-center mb-12 reveal-up">
-      <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--green-brand)">What We Remove</p>
-      <h2 class="text-3xl sm:text-4xl font-black text-gray-900">Every job, handled with care</h2>
-      <p class="text-gray-500 mt-3 max-w-xl mx-auto">From a single sofa to a full estate clearance — our South Yarra team handles it all, same day.</p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal-stagger">
-
-      <!-- Tile template -->
-      <div class="service-tile reveal-up bg-white rounded-2xl p-6 border border-gray-100">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style="background:var(--green-light)">🗑️</div>
-        <h3 class="font-bold text-lg text-gray-900 mb-1">General Rubbish</h3>
-        <p class="text-sm text-gray-500 mb-4">Household junk, old clothes, broken items — we take it all without fuss.</p>
-        <a href="#calculator" class="text-sm font-bold inline-flex items-center gap-1 transition-colors hover:gap-2" style="color:var(--green-brand)">Get a Quote →</a>
-      </div>
-
-      <div class="service-tile reveal-up bg-white rounded-2xl p-6 border border-gray-100">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style="background:var(--green-light)">🛋️</div>
-        <h3 class="font-bold text-lg text-gray-900 mb-1">Furniture & Appliances</h3>
-        <p class="text-sm text-gray-500 mb-4">Sofas, fridges, washing machines — heavy lifting done safely by our two-man teams.</p>
-        <a href="#calculator" class="text-sm font-bold inline-flex items-center gap-1 transition-colors hover:gap-2" style="color:var(--green-brand)">Get a Quote →</a>
-      </div>
-
-      <div class="service-tile reveal-up bg-white rounded-2xl p-6 border border-gray-100">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style="background:var(--green-light)">🌿</div>
-        <h3 class="font-bold text-lg text-gray-900 mb-1">Green Waste & Garden</h3>
-        <p class="text-sm text-gray-500 mb-4">Branches, soil, lawn clippings, palm fronds — diverted from landfill to compost.</p>
-        <a href="#calculator" class="text-sm font-bold inline-flex items-center gap-1 transition-colors hover:gap-2" style="color:var(--green-brand)">Get a Quote →</a>
-      </div>
-
-      <div class="service-tile reveal-up bg-white rounded-2xl p-6 border border-gray-100">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style="background:var(--green-light)">💻</div>
-        <h3 class="font-bold text-lg text-gray-900 mb-1">E-Waste Disposal</h3>
-        <p class="text-sm text-gray-500 mb-4">TVs, computers, printers — responsibly recycled through certified partners.</p>
-        <a href="#calculator" class="text-sm font-bold inline-flex items-center gap-1 transition-colors hover:gap-2" style="color:var(--green-brand)">Get a Quote →</a>
-      </div>
-
-      <div class="service-tile reveal-up bg-white rounded-2xl p-6 border border-gray-100">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style="background:var(--green-light)">🏠</div>
-        <h3 class="font-bold text-lg text-gray-900 mb-1">Deceased Estate Clearances</h3>
-        <p class="text-sm text-gray-500 mb-4">Compassionate, thorough, and discreet — full property clearance when it matters most.</p>
-        <a href="#calculator" class="text-sm font-bold inline-flex items-center gap-1 transition-colors hover:gap-2" style="color:var(--green-brand)">Get a Quote →</a>
-      </div>
-
-      <div class="service-tile reveal-up bg-white rounded-2xl p-6 border border-gray-100">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-2xl" style="background:var(--green-light)">🏢</div>
-        <h3 class="font-bold text-lg text-gray-900 mb-1">Office & Commercial</h3>
-        <p class="text-sm text-gray-500 mb-4">End-of-lease office strip-outs, fitout debris, and warehouse clearances on your schedule.</p>
-        <a href="#calculator" class="text-sm font-bold inline-flex items-center gap-1 transition-colors hover:gap-2" style="color:var(--green-brand)">Get a Quote →</a>
-      </div>
-
-    </div>
-
-    <div class="mt-12 grid gap-5 lg:grid-cols-3 reveal-stagger">
-      <figure class="reveal-up overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-        <img
-          src="assets/images/service-household-cleanout.jpg"
-          alt="Household items and furniture prepared for a garage cleanout"
-          width="1448"
-          height="1086"
-          loading="lazy"
-          class="h-56 w-full object-cover"
-        />
-        <figcaption class="p-5">
-          <p class="text-xs font-black uppercase tracking-widest" style="color:var(--green-brand)">Household Cleanouts</p>
-          <p class="mt-2 text-sm leading-6 text-gray-600">Furniture, bags, small appliances, and boxes cleared in one organised visit.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="reveal-up overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-        <img
-          src="assets/images/load-size-truck.jpg"
-          alt="Open rubbish removal truck with a neatly packed mixed load"
-          width="1448"
-          height="1086"
-          loading="lazy"
-          class="h-56 w-full object-cover"
-        />
-        <figcaption class="p-5">
-          <p class="text-xs font-black uppercase tracking-widest" style="color:var(--green-brand)">Fair Load Pricing</p>
-          <p class="mt-2 text-sm leading-6 text-gray-600">Clear pricing based on what we remove, with loading and disposal included.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="reveal-up overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-        <img
-          src="assets/images/eco-recycling-sorting.jpg"
-          alt="Worker sorting recyclable rubbish into separate bins"
-          width="1448"
-          height="1086"
-          loading="lazy"
-          class="h-56 w-full object-cover"
-        />
-        <figcaption class="p-5">
-          <p class="text-xs font-black uppercase tracking-widest" style="color:var(--green-brand)">Responsible Disposal</p>
-          <p class="mt-2 text-sm leading-6 text-gray-600">Reusable and recyclable materials are separated before the rest is disposed of properly.</p>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-
-<!-- ============================================================
-     INSTANT QUOTE CALCULATOR
-============================================================ -->
-<section id="calculator" class="py-20 px-4 sm:px-6 bg-white">
-  <div class="max-w-4xl mx-auto">
-    <div class="text-center mb-10 reveal-up">
-      <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--green-brand)">Instant Pricing</p>
-      <h2 class="text-3xl sm:text-4xl font-black text-gray-900">How much will it cost?</h2>
-      <p class="text-gray-500 mt-3">Pick your load size for an instant estimate — no obligation, no surprises.</p>
-    </div>
-
-    <div class="rounded-2xl border border-gray-100 shadow-sm overflow-hidden reveal-scale">
-      <!-- Load size selector -->
-      <div class="p-6 sm:p-8">
-        <p class="text-sm font-bold text-gray-700 mb-5 uppercase tracking-wider">Select your load size</p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="loadSelector">
-
-          <div class="load-option">
-            <input type="radio" name="load" id="l1" value="ute" class="sr-only" onchange="updatePrice()" />
-            <label for="l1" class="block border-2 border-gray-200 rounded-xl p-4 cursor-pointer text-center hover:border-green-400 bg-white">
-              <div class="text-3xl mb-2">🛻</div>
-              <div class="font-bold text-sm text-gray-900">Ute Load</div>
-              <div class="text-xs text-gray-500 mt-1">~1m³ — ideal for<br />a few items</div>
-            </label>
-          </div>
-
-          <div class="load-option">
-            <input type="radio" name="load" id="l2" value="half" class="sr-only" onchange="updatePrice()" />
-            <label for="l2" class="block border-2 border-gray-200 rounded-xl p-4 cursor-pointer text-center hover:border-green-400 bg-white">
-              <div class="text-3xl mb-2">📦</div>
-              <div class="font-bold text-sm text-gray-900">Half Skip</div>
-              <div class="text-xs text-gray-500 mt-1">~3m³ — garage<br />or small clear-out</div>
-            </label>
-          </div>
-
-          <div class="load-option">
-            <input type="radio" name="load" id="l3" value="full" class="sr-only" onchange="updatePrice()" />
-            <label for="l3" class="block border-2 border-gray-200 rounded-xl p-4 cursor-pointer text-center hover:border-green-400 bg-white">
-              <div class="text-3xl mb-2">🚛</div>
-              <div class="font-bold text-sm text-gray-900">Full Skip</div>
-              <div class="text-xs text-gray-500 mt-1">~6m³ — renovation<br />or moving out</div>
-            </label>
-          </div>
-
-          <div class="load-option">
-            <input type="radio" name="load" id="l4" value="truck" class="sr-only" onchange="updatePrice()" />
-            <label for="l4" class="block border-2 border-gray-200 rounded-xl p-4 cursor-pointer text-center hover:border-green-400 bg-white">
-              <div class="text-3xl mb-2">🚚</div>
-              <div class="font-bold text-sm text-gray-900">Truck Load</div>
-              <div class="text-xs text-gray-500 mt-1">~10m³ — full estate<br />or commercial job</div>
-            </label>
-          </div>
-        </div>
-
-        <!-- Price display -->
-        <div id="priceDisplay" class="mt-6 rounded-xl p-5 text-center transition-all hidden" style="background:var(--green-light)">
-          <p class="text-sm font-semibold text-green-700 mb-1">Estimated price range</p>
-          <div class="text-4xl font-black" style="color:var(--green-deep)" id="priceRange">—</div>
-          <p class="text-xs text-green-600 mt-2">Includes labour, loading & disposal fees. Final price confirmed on-site.</p>
-        </div>
-      </div>
-
-      <!-- CTA footer -->
-      <div class="border-t border-gray-100 px-6 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4" style="background:var(--green-pale)">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <p class="font-bold text-gray-900">Ready to book?</p>
-          <p class="text-sm text-gray-500">We'll confirm your exact quote within 15 minutes.</p>
-        </div>
-        <button class="cta-pop px-8 py-3.5 rounded-xl font-black text-white transition-all hover:brightness-110 shadow-lg shadow-green-100 whitespace-nowrap" style="background:var(--green-brand)">
-          Confirm Booking →
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
+          <h1 class="mb-5 text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-5xl load-fade-up load-in-2">
+            Hard Rubbish Collection South Yarra | Rubbish Removal South Yarra
+          </h1>
+          <p class="mb-5 max-w-xl text-lg leading-relaxed text-green-100 load-fade-up load-in-3">
+            Hard Rubbish Collection South Yarra provides fast, affordable, and professional rubbish removal services for residential and commercial customers throughout South Yarra and surrounding suburbs. Whether you need household rubbish removal, hard rubbish collection, junk removal, furniture removal, green waste removal, builders waste removal, or commercial waste disposal, our experienced team is ready to help.
+          </p>
+          <p class="mb-8 max-w-xl text-base leading-relaxed text-green-100/90 load-fade-up load-in-3">
+            We make waste removal simple by providing same-day bookings where available, free on-site quotes, upfront pricing, responsible recycling, and complete heavy lifting. From a single item to a full property clean-up, we deliver efficient rubbish removal that saves you time and effort.
+          </p>
 
+          <div class="mb-8 flex flex-col gap-3 sm:flex-row load-fade-up load-in-4">
+            <a href="#quote" class="cta-pop inline-flex flex-1 items-center justify-center rounded-xl px-7 py-4 text-base font-black shadow-lg transition-all hover:brightness-110 active:scale-95 sm:flex-none" style="background:var(--green-cta);color:#052e16">
+              Get Your Free Quote
+            </a>
+            <a href="#services" class="cta-pop inline-flex flex-1 items-center justify-center rounded-xl border-2 border-white px-7 py-4 text-base font-black text-white transition-all hover:bg-white hover:text-green-900 active:scale-95 sm:flex-none">
+              View Services
+            </a>
+          </div>
 
-<!-- ============================================================
-     SOCIAL PROOF — REVIEWS
-============================================================ -->
-<section id="reviews" class="py-20 px-4 sm:px-6" style="background:var(--off-white)">
-  <div class="max-w-7xl mx-auto">
-    <div class="text-center mb-10 reveal-up">
-      <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--green-brand)">Google Reviews</p>
-      <h2 class="text-3xl sm:text-4xl font-black text-gray-900">Locals love us</h2>
-      <div class="flex items-center justify-center gap-2 mt-3">
-        <span class="stars text-xl">★★★★★</span>
-        <span class="font-bold text-gray-800">4.9 / 5</span>
-        <span class="text-gray-400 text-sm">from 312 Google reviews</span>
-      </div>
-    </div>
-
-    <!-- Review scroll row -->
-    <div class="flex gap-4 overflow-x-auto pb-4 -mx-4 px-4 sm:overflow-visible sm:grid sm:grid-cols-3 sm:mx-0 sm:px-0 reveal-stagger">
-
-      <div class="review-card reveal-up">
-        <div class="stars text-sm mb-3">★★★★★</div>
-        <p class="text-sm text-gray-700 mb-4 leading-relaxed">"Booked at 9am, team arrived by 11:30am. They cleared our entire garage in under 90 minutes. Polite, professional and very fairly priced. Highly recommend!"</p>
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:var(--green-brand)">AT</div>
-          <div>
-            <div class="font-bold text-sm text-gray-900">Amanda T.</div>
-            <div class="text-xs text-gray-400">South Yarra · 2 weeks ago</div>
+          <div class="grid gap-3 sm:grid-cols-2 load-fade-up load-in-5">
+            <div class="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur">
+              <h2 class="text-base font-black text-white">Same-Day Rubbish Removal</h2>
+              <p class="mt-2 text-sm leading-6 text-green-100">Need rubbish removed today? Our team offers same-day rubbish removal throughout South Yarra whenever availability permits. We collect unwanted household items, furniture, hard rubbish, garden waste, office waste, renovation debris, white goods, and general junk quickly and efficiently.</p>
+            </div>
+            <div class="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur">
+              <h2 class="text-base font-black text-white">Fast, Affordable & Reliable Service</h2>
+              <p class="mt-2 text-sm leading-6 text-green-100">We pride ourselves on delivering prompt service, competitive pricing, and dependable workmanship. Our team arrives on time, loads everything for you, transports the waste safely, and leaves your property clean and tidy.</p>
+            </div>
           </div>
         </div>
+
+        <div id="quote" class="relative space-y-4 scroll-mt-24 load-fade-right">
+          <div class="relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-2xl">
+            <img src="assets/images/hero-rubbish-removal.jpg" alt="Rubbish removal team loading furniture into a truck on a leafy South Yarra street" width="1672" height="941" loading="eager" fetchpriority="high" class="h-56 w-full object-cover sm:h-64 lg:h-72" />
+            <div class="absolute inset-0 bg-gradient-to-t from-green-950/70 via-green-950/10 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 rounded-xl bg-white/95 p-4 shadow-lg backdrop-blur">
+              <h2 class="text-base font-black leading-tight text-gray-950">Free On-Site Quotes</h2>
+              <p class="mt-1 text-sm leading-5 text-gray-600">Every rubbish removal job is different. We provide free, no-obligation on-site quotes so you receive accurate pricing before any work begins. There are no hidden costs or unexpected charges.</p>
+            </div>
+          </div>
+
+          <form class="rounded-2xl border border-white/20 bg-white p-5 shadow-2xl sm:p-6">
+            <div class="mb-5">
+              <p class="text-xs font-black uppercase tracking-widest" style="color:var(--green-brand)">Request a callback</p>
+              <div class="mt-2 text-2xl font-black leading-tight text-gray-950">Tell us what needs clearing.</div>
+              <p class="mt-2 text-sm leading-6 text-gray-500">Send the basics and our friendly team will contact you to discuss your rubbish removal requirements.</p>
+            </div>
+            <div class="grid gap-3">
+              <div>
+                <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Name</label>
+                <input type="text" placeholder="Your name" class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+              </div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Phone</label>
+                  <input type="tel" placeholder="Phone number" class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Suburb</label>
+                  <input type="text" placeholder="South Yarra" class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+                </div>
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Service</label>
+                <select class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                  <option value="">Select service...</option>
+                  <option>Household Rubbish Removal</option>
+                  <option>Hard Rubbish Removal</option>
+                  <option>Furniture Removal</option>
+                  <option>Commercial Rubbish Removal</option>
+                  <option>Construction &amp; Builders Waste Removal</option>
+                  <option>Green Waste Removal</option>
+                </select>
+              </div>
+              <button type="button" class="cta-pop mt-1 w-full rounded-xl py-3.5 text-sm font-black shadow-lg shadow-green-100 transition-all hover:brightness-110" style="background:var(--green-cta);color:#052e16">
+                Request My Quote
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white px-4 py-10 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-5 md:grid-cols-3 reveal-stagger">
+      <div class="rounded-2xl border border-gray-100 p-6 shadow-sm reveal-up">
+        <h2 class="text-xl font-black text-gray-900">Residential &amp; Commercial Rubbish Removal</h2>
+        <p class="mt-3 text-sm leading-6 text-gray-600">We work with homeowners, tenants, landlords, builders, property managers, offices, retail stores, restaurants, warehouses, body corporates, and commercial businesses across South Yarra.</p>
+      </div>
+      <div class="rounded-2xl border border-gray-100 p-6 shadow-sm reveal-up" style="background:var(--green-pale)">
+        <h2 class="text-xl font-black text-gray-900">Book Your Rubbish Removal Today</h2>
+        <p class="mt-3 text-sm leading-6 text-gray-600">Contact Hard Rubbish Collection South Yarra today for a free quote and discover why local residents and businesses trust us for fast, reliable rubbish removal.</p>
+      </div>
+      <div class="rounded-2xl p-6 text-white shadow-sm reveal-up" style="background:var(--green-deep)">
+        <p class="text-xs font-black uppercase tracking-widest" style="color:var(--green-cta)">Local rubbish removal</p>
+        <p class="mt-3 text-sm leading-6 text-green-100">From single-item collections to full clean-outs, our team handles lifting, loading, sorting, transport, recycling, and disposal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-20 sm:px-6" style="background:var(--off-white)">
+    <div class="mx-auto max-w-7xl">
+      <div class="mb-12 text-center reveal-up">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">Why choose us</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Why Choose Our Rubbish Removal Service</h1>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 reveal-stagger">
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Same-Day Booking</h2><p class="mt-2 text-sm leading-6 text-gray-500">Need urgent rubbish removed? We offer flexible scheduling and same-day rubbish removal whenever possible.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">On Time, All Week</h2><p class="mt-2 text-sm leading-6 text-gray-500">Our team arrives within your scheduled collection window and works efficiently to complete every job on time.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Upfront &amp; Transparent Pricing</h2><p class="mt-2 text-sm leading-6 text-gray-500">You'll receive clear pricing before work begins. Our quotes include labour, loading, transport, recycling, and disposal.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Competitive Pricing</h2><p class="mt-2 text-sm leading-6 text-gray-500">Our hand-loaded rubbish removal service is often more convenient than hiring a skip bin because you only pay for the rubbish we remove.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Professional &amp; Friendly Team</h2><p class="mt-2 text-sm leading-6 text-gray-500">Our experienced team handles every aspect of the collection, including lifting, loading, sorting, transportation, and site clean-up.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Responsible Recycling</h2><p class="mt-2 text-sm leading-6 text-gray-500">We recycle suitable materials including cardboard, paper, timber, scrap metal, furniture, green waste, appliances, and white goods wherever possible to reduce landfill.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Environmentally Responsible Disposal</h2><p class="mt-2 text-sm leading-6 text-gray-500">We dispose of non-hazardous waste using approved disposal facilities while following responsible waste management practices.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">We Do the Heavy Lifting</h2><p class="mt-2 text-sm leading-6 text-gray-500">There's no need to carry heavy furniture or bulky rubbish yourself. Our team handles all lifting and loading safely.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Better Than Skip Bin Hire</h2><p class="mt-2 text-sm leading-6 text-gray-500">Forget filling a skip bin yourself. Simply point to the rubbish and we'll remove everything for you.</p></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-5 reveal-up"><h2 class="text-base font-black text-gray-900">Trusted Local Service</h2><p class="mt-2 text-sm leading-6 text-gray-500">We're committed to providing quality workmanship, excellent customer service, and reliable rubbish removal throughout South Yarra.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="scroll-mt-24 bg-white px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <div class="mb-12 text-center reveal-up">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">What we remove</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Our Rubbish Removal Services</h1>
       </div>
 
-      <div class="review-card reveal-up">
-        <div class="stars text-sm mb-3">★★★★★</div>
-        <p class="text-sm text-gray-700 mb-4 leading-relaxed">"Used ClearOut for a deceased estate in Toorak. The team was incredibly respectful and took care of everything. Took a huge weight off our shoulders."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:#7c3aed">DM</div>
-          <div>
-            <div class="font-bold text-sm text-gray-900">David M.</div>
-            <div class="text-xs text-gray-400">Toorak · 1 month ago</div>
-          </div>
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Household Rubbish Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Household Waste</li><li>Old &amp; Broken Furniture</li><li>Electronic Waste</li><li>Clothing &amp; Linen</li><li>Appliances &amp; Gear</li><li>Metal Waste</li><li>Boxes &amp; General Clutter</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Furniture Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Tables</li><li>Couches &amp; Sofas</li><li>Chairs</li><li>Cabinets &amp; Shelving</li><li>Outdoor Furniture</li><li>Entertainment Units</li><li>Mattresses</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Construction &amp; Builders Waste Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Concrete &amp; Cement</li><li>Rubble &amp; Tiles</li><li>Soil &amp; Sand</li><li>Bricks</li><li>Timber</li><li>Plasterboard</li><li>Building Debris</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Commercial Rubbish Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Offices</li><li>Retail Stores</li><li>Warehouses</li><li>Restaurants</li><li>Shopping Centres</li><li>Commercial Fit-Out Waste</li><li>General Commercial Waste</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Real Estate Rubbish Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>End of Lease Rubbish</li><li>Body Corporate Waste</li><li>Display Home Waste</li><li>Property Management Clean-Ups</li><li>Vacant Property Clearance</li><li>Furniture Removal</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Mattress Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Old Mattresses</li><li>Bed Frames</li><li>Kids Beds</li><li>Bunk Beds</li><li>Sofa Beds</li><li>Bed Linen</li><li>Bedroom Furniture</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Green Waste Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Branches &amp; Twigs</li><li>Grass Clippings</li><li>Plants &amp; Shrubs</li><li>Leaves &amp; Weeds</li><li>Tree Prunings</li><li>Soil</li><li>Garden Waste</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Food Waste Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Organic Food Waste</li><li>Fruit &amp; Vegetables</li><li>Meat &amp; Poultry</li><li>Dairy Products</li><li>Seafood</li><li>Packaged Food</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Deceased Estate Clean Outs</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Household Furniture</li><li>Clothing</li><li>Appliances</li><li>White Goods</li><li>Electronic Waste</li><li>General Household Rubbish</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Renovation Waste Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Timber</li><li>Scrap Metal</li><li>Doors</li><li>Windows</li><li>Flooring</li><li>Cardboard</li><li>Plasterboard</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Office Rubbish Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Office Furniture</li><li>Filing Cabinets</li><li>Office Equipment</li><li>Computers</li><li>Paper Waste</li><li>Packaging</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">White Goods Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Fridges &amp; Freezers</li><li>Washing Machines</li><li>Dryers</li><li>Ovens</li><li>Dishwashers</li><li>Air Conditioners</li><li>Heaters</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Hard Rubbish Removal</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Household Hard Waste</li><li>Bulky Items</li><li>Furniture</li><li>White Goods</li><li>Timber</li><li>Scrap Metal</li><li>Renovation Waste</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Garage Clean Outs</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Household Clutter</li><li>Garden Equipment</li><li>Old Tools</li><li>Furniture</li><li>Cardboard</li><li>Scrap Metal</li><li>General Junk</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Office Clean Outs</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Workstations</li><li>Office Furniture</li><li>Electronics</li><li>Filing Cabinets</li><li>Shelving</li><li>Fixtures</li><li>General Office Waste</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Demolition Services</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Internal Demolition</li><li>Shed Removal</li><li>Garage Demolition</li><li>Bathroom Demolition</li><li>Kitchen Demolition</li><li>Site Clean-Up</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Kitchen Strip Outs</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Cabinets</li><li>Benchtops</li><li>Splashbacks</li><li>Sinks</li><li>Appliances</li><li>Floor Coverings</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Bathroom Strip Outs</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Vanities</li><li>Baths</li><li>Showers</li><li>Toilets</li><li>Wall Tiles</li><li>Floor Tiles</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-lg font-black text-gray-900">Office Strip Outs</h2><ul class="mt-4 space-y-2 text-sm text-gray-600"><li>Partition Walls</li><li>Ceilings</li><li>Flooring</li><li>Joinery</li><li>Fixtures</li><li>Lighting</li><li>&amp; More!</li></ul></div>
+        <div class="service-tile rounded-2xl border border-gray-100 bg-white p-6 reveal-up lg:col-span-2"><h2 class="text-lg font-black text-gray-900">All Types of Waste</h2><ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-600 sm:grid-cols-3"><li>Household Waste</li><li>Commercial Waste</li><li>Hard Rubbish</li><li>Green Waste</li><li>Construction Waste</li><li>Building Debris</li><li>Renovation Waste</li><li>Furniture</li><li>White Goods</li><li>Electronic Waste</li><li>Timber</li><li>Cardboard</li><li>Scrap Metal</li><li>General Junk</li><li>&amp; More!</li></ul></div>
+      </div>
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-3 reveal-stagger">
+        <figure class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm reveal-up"><img src="assets/images/service-household-cleanout.jpg" alt="Household items and furniture prepared for a garage cleanout" width="1448" height="1086" loading="lazy" class="h-56 w-full object-cover" /><figcaption class="p-5 text-sm leading-6 text-gray-600">Household clutter, furniture, appliances, bags, and boxes cleared in one organised visit.</figcaption></figure>
+        <figure class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm reveal-up"><img src="assets/images/load-size-truck.jpg" alt="Open rubbish removal truck with a neatly packed mixed load" width="1448" height="1086" loading="lazy" class="h-56 w-full object-cover" /><figcaption class="p-5 text-sm leading-6 text-gray-600">Hand-loaded rubbish removal means you only pay for the volume we remove.</figcaption></figure>
+        <figure class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm reveal-up"><img src="assets/images/eco-recycling-sorting.jpg" alt="Worker sorting recyclable rubbish into separate bins" width="1448" height="1086" loading="lazy" class="h-56 w-full object-cover" /><figcaption class="p-5 text-sm leading-6 text-gray-600">Suitable materials are separated for recycling wherever practical.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="scroll-mt-24 px-4 py-20 sm:px-6" style="background:var(--off-white)">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-12 text-center reveal-up">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">How it works</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Our Process</h1>
+      </div>
+      <div class="grid gap-5 md:grid-cols-4 reveal-stagger">
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><p class="text-sm font-black" style="color:var(--green-brand)">01</p><h2 class="mt-3 text-xl font-black text-gray-900">Enquire Online</h2><p class="mt-3 text-sm leading-6 text-gray-600">Contact our team by phone or complete our online enquiry form with details about your rubbish removal requirements.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><p class="text-sm font-black" style="color:var(--green-brand)">02</p><h2 class="mt-3 text-xl font-black text-gray-900">Receive a Free Quote</h2><p class="mt-3 text-sm leading-6 text-gray-600">We'll assess the volume and type of waste before providing a free, no-obligation quote with transparent pricing.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><p class="text-sm font-black" style="color:var(--green-brand)">03</p><h2 class="mt-3 text-xl font-black text-gray-900">Book a Collection Time</h2><p class="mt-3 text-sm leading-6 text-gray-600">Choose a collection time that suits your schedule. Same-day bookings are available whenever possible.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><p class="text-sm font-black" style="color:var(--green-brand)">04</p><h2 class="mt-3 text-xl font-black text-gray-900">We Collect &amp; Remove Your Rubbish</h2><p class="mt-3 text-sm leading-6 text-gray-600">Our team arrives on time, completes all heavy lifting, loads your rubbish, sorts recyclable materials where possible, transports everything safely, and leaves the area clean.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white px-4 py-20 sm:px-6">
+    <div class="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
+      <div class="reveal-left">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">Eco-conscious waste removal</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Sustainable Rubbish Removal</h1>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-gray-100 p-5"><h2 class="text-lg font-black text-gray-900">Responsible Disposal</h2><p class="mt-2 text-sm leading-6 text-gray-600">All non-hazardous waste is transported to approved disposal facilities.</p></div>
+          <div class="rounded-2xl border border-gray-100 p-5"><h2 class="text-lg font-black text-gray-900">Recycling Process</h2><p class="mt-2 text-sm leading-6 text-gray-600">We separate recyclable materials including timber, cardboard, paper, metals, green waste, furniture, and white goods wherever practical.</p></div>
+          <div class="rounded-2xl border border-gray-100 p-5"><h2 class="text-lg font-black text-gray-900">Sustainability Commitment</h2><p class="mt-2 text-sm leading-6 text-gray-600">We are committed to reducing landfill through responsible recycling and environmentally responsible waste management.</p></div>
+          <div class="rounded-2xl border border-gray-100 p-5"><h2 class="text-lg font-black text-gray-900">Reducing Landfill Waste</h2><p class="mt-2 text-sm leading-6 text-gray-600">Every collection is assessed to maximise recycling opportunities before disposal.</p></div>
         </div>
       </div>
 
-      <div class="review-card reveal-up">
-        <div class="stars text-sm mb-3">★★★★★</div>
-        <p class="text-sm text-gray-700 mb-4 leading-relaxed">"Same-day service in Prahran — seriously impressed. No hidden costs, price was exactly what they quoted. Will definitely use again for our next renovation."</p>
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:#dc2626">JL</div>
-          <div>
-            <div class="font-bold text-sm text-gray-900">Jessica L.</div>
-            <div class="text-xs text-gray-400">Prahran · 3 weeks ago</div>
-          </div>
+      <div id="pricing" class="scroll-mt-24 rounded-2xl border border-gray-100 p-6 shadow-sm reveal-right sm:p-8" style="background:var(--green-pale)">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">Clear quote process</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Upfront Pricing</h1>
+        <div class="mt-6 space-y-4">
+          <div class="rounded-xl bg-white p-5 shadow-sm"><h2 class="text-lg font-black text-gray-900">How Pricing Works</h2><p class="mt-2 text-sm leading-6 text-gray-600">Pricing depends on the amount of rubbish, accessibility, labour required, and disposal costs. You only pay for the volume we remove.</p></div>
+          <div class="rounded-xl bg-white p-5 shadow-sm"><h2 class="text-lg font-black text-gray-900">Free On-Site Quotes</h2><p class="mt-2 text-sm leading-6 text-gray-600">We provide free on-site quotations with honest recommendations and competitive pricing.</p></div>
+          <div class="rounded-xl bg-white p-5 shadow-sm"><h2 class="text-lg font-black text-gray-900">No Hidden Costs</h2><p class="mt-2 text-sm leading-6 text-gray-600">Every quote includes labour, loading, transport, recycling, and disposal.</p></div>
+        </div>
+        <a href="#quote" class="cta-pop mt-6 inline-flex w-full items-center justify-center rounded-xl px-6 py-4 text-sm font-black transition-all hover:brightness-110" style="background:var(--green-cta);color:#052e16">Request a Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas" class="scroll-mt-24 px-4 py-20 sm:px-6" style="background:var(--off-white)">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm reveal-left sm:p-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">Recent work</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Recent Rubbish Removal Projects</h1>
+        <p class="mt-5 text-base leading-7 text-gray-600">Our team regularly completes rubbish removal projects for homes, apartments, offices, retail stores, construction sites, warehouses, rental properties, and renovation projects throughout South Yarra. From single-item collections to complete property clean-outs, we provide efficient waste removal with professional service and responsible disposal.</p>
+      </div>
+
+      <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm reveal-right sm:p-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">Local coverage</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Areas We Service</h1>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div><h2 class="text-lg font-black text-gray-900">South Yarra &amp; Surrounding Suburbs</h2><p class="mt-2 text-sm leading-6 text-gray-600">We proudly service South Yarra and nearby suburbs including Prahran, Toorak, Windsor, Richmond, South Melbourne, Albert Park, St Kilda, Cremorne, Burnley, Armadale, Malvern, and surrounding areas.</p></div>
+          <div><h2 class="text-lg font-black text-gray-900">Residential Properties</h2><p class="mt-2 text-sm leading-6 text-gray-600">We provide rubbish removal for houses, apartments, townhouses, units, retirement villages, and investment properties.</p></div>
+          <div><h2 class="text-lg font-black text-gray-900">Commercial Properties</h2><p class="mt-2 text-sm leading-6 text-gray-600">Our team services offices, retail stores, restaurants, caf&eacute;s, warehouses, body corporates, schools, construction sites, and commercial facilities.</p></div>
         </div>
       </div>
-
     </div>
+  </section>
 
-    <!-- Trust badges -->
-    <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 reveal-stagger">
-      <div class="flex flex-col items-center gap-2 p-5 bg-white rounded-xl border border-gray-100 text-center reveal-scale">
-        <div class="text-2xl">🛡️</div>
-        <div class="font-bold text-sm text-gray-900">Fully Insured</div>
-        <div class="text-xs text-gray-400">$20M public liability</div>
+  <section class="bg-white px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <div class="mb-10 text-center reveal-up">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">Customer feedback</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Customer Reviews &amp; Testimonials</h1>
       </div>
-      <div class="flex flex-col items-center gap-2 p-5 bg-white rounded-xl border border-gray-100 text-center reveal-scale">
-        <div class="text-2xl">✅</div>
-        <div class="font-bold text-sm text-gray-900">Council Approved</div>
-        <div class="text-xs text-gray-400">Licensed disposal partner</div>
-      </div>
-      <div class="flex flex-col items-center gap-2 p-5 bg-white rounded-xl border border-gray-100 text-center reveal-scale">
-        <div class="text-2xl">♻️</div>
-        <div class="font-bold text-sm text-gray-900">Zero Landfill Pledge</div>
-        <div class="text-xs text-gray-400">85%+ recycling rate</div>
-      </div>
-      <div class="flex flex-col items-center gap-2 p-5 bg-white rounded-xl border border-gray-100 text-center reveal-scale">
-        <div class="text-2xl">⚡</div>
-        <div class="font-bold text-sm text-gray-900">Same-Day Guarantee</div>
-        <div class="text-xs text-gray-400">Or your first hour free</div>
+      <div class="grid gap-5 md:grid-cols-4 reveal-stagger">
+        <blockquote class="review-card reveal-up"><p class="mb-3 text-sm font-black" style="color:var(--green-brand)">5/5</p><p class="text-sm leading-relaxed text-gray-700">&quot;Fantastic same-day service. The team arrived on time, removed all our old furniture, and left everything spotless.&quot;</p></blockquote>
+        <blockquote class="review-card reveal-up"><p class="mb-3 text-sm font-black" style="color:var(--green-brand)">5/5</p><p class="text-sm leading-relaxed text-gray-700">&quot;Excellent communication, competitive pricing, and very professional from start to finish.&quot;</p></blockquote>
+        <blockquote class="review-card reveal-up"><p class="mb-3 text-sm font-black" style="color:var(--green-brand)">5/5</p><p class="text-sm leading-relaxed text-gray-700">&quot;We booked a commercial office clean-out and couldn't be happier with the service. Highly recommended.&quot;</p></blockquote>
+        <blockquote class="review-card reveal-up"><p class="mb-3 text-sm font-black" style="color:var(--green-brand)">5/5</p><p class="text-sm leading-relaxed text-gray-700">&quot;Fast, friendly, and reliable. They handled all the heavy lifting and recycled as much as possible.&quot;</p></blockquote>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<!-- ============================================================
-     HOW IT WORKS — CONVERSION SUPPORT
-============================================================ -->
-<section id="about" class="py-16 px-4 sm:px-6 bg-white scroll-mt-24">
-  <div class="max-w-4xl mx-auto">
-    <div class="text-center mb-10 reveal-up">
-      <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--green-brand)">Simple Process</p>
-      <h2 class="text-3xl font-black text-gray-900">Done in 3 easy steps</h2>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6 reveal-stagger">
-      <div class="text-center reveal-up">
-        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4" style="background:var(--green-light)">📲</div>
-        <div class="font-black text-lg text-gray-900 mb-2">1. Book Online or Call</div>
-        <p class="text-sm text-gray-500">Get a free quote in under 2 minutes — online or by phone. Same-day slots fill fast.</p>
+  <section id="faq" class="scroll-mt-24 px-4 py-20 sm:px-6" style="background:var(--off-white)">
+    <div class="mx-auto max-w-5xl">
+      <div class="mb-10 text-center reveal-up">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest" style="color:var(--green-brand)">Answers before you book</p>
+        <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">Frequently Asked Questions</h1>
       </div>
-      <div class="text-center reveal-up">
-        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4" style="background:var(--green-light)">🚛</div>
-        <div class="font-black text-lg text-gray-900 mb-2">2. We Arrive & Load</div>
-        <p class="text-sm text-gray-500">Our uniformed team arrives on time, loads everything, and sweeps up before leaving.</p>
-      </div>
-      <div class="text-center reveal-up">
-        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4" style="background:var(--green-light)">✨</div>
-        <div class="font-black text-lg text-gray-900 mb-2">3. Enjoy Your Clear Space</div>
-        <p class="text-sm text-gray-500">You pay only what was quoted. We handle recycling, donation, and responsible disposal.</p>
+      <div class="grid gap-4 reveal-stagger">
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">Can I Get a Free Quote?</h2><p class="mt-2 text-sm leading-6 text-gray-600">Yes. We provide free, no-obligation quotes before every rubbish removal job.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">How Long Is My Quote Valid?</h2><p class="mt-2 text-sm leading-6 text-gray-600">Our quotes remain valid for a reasonable period. If your requirements change, we'll simply provide an updated quote.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">Can I Organise Same-Day Collection?</h2><p class="mt-2 text-sm leading-6 text-gray-600">Yes. Same-day rubbish removal is available subject to scheduling and availability.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">How Quickly Can You Arrive?</h2><p class="mt-2 text-sm leading-6 text-gray-600">We always aim to provide the earliest available collection time and keep you informed throughout the booking.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">Do You Work on Weekends?</h2><p class="mt-2 text-sm leading-6 text-gray-600">Yes. Weekend bookings are available to make rubbish removal more convenient.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">What Types of Rubbish Do You Remove?</h2><p class="mt-2 text-sm leading-6 text-gray-600">We remove household rubbish, hard rubbish, furniture, white goods, office waste, commercial waste, builders waste, renovation debris, green waste, garden waste, electronic waste, mattresses, and most non-hazardous waste.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">What Can't You Remove?</h2><p class="mt-2 text-sm leading-6 text-gray-600">We do not collect hazardous chemicals, asbestos, explosives, or other materials that require specialised licensed disposal.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">How Much Does Rubbish Removal Cost?</h2><p class="mt-2 text-sm leading-6 text-gray-600">Pricing depends on the amount of rubbish, accessibility, labour, and disposal requirements. Contact us for a free quote.</p></div>
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 reveal-up"><h2 class="text-xl font-black text-gray-900">How Does Pricing Work?</h2><p class="mt-2 text-sm leading-6 text-gray-600">You only pay for the volume of rubbish we remove, making our service an affordable alternative to skip bin hire.</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<!-- ============================================================
-     FINAL CTA BANNER
-============================================================ -->
-<section class="py-16 px-4 sm:px-6" style="background:var(--green-deep)">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center reveal-scale">
-      <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--green-cta)">Book Today</p>
-      <h2 class="text-3xl sm:text-4xl font-black text-white mb-3 leading-tight">
-        Ready to clear the clutter?<br />
-        Book your same-day pickup now.
-      </h2>
-      <p class="text-green-300 mb-8 text-lg">No lock-in contracts. No call-out fees. Just fast, fair rubbish removal.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#quote" class="cta-pop px-10 py-4 rounded-xl font-black text-lg transition-all hover:brightness-110 shadow-xl" style="background:var(--green-cta);color:#052e16">
-          Get Free Quote
-        </a>
-        <a href="tel:0412345678" class="flex items-center gap-2.5 text-white font-bold text-lg">
-          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.15)">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
-          </div>
-          04 12 345 678
-        </a>
+  <section id="contact" class="scroll-mt-24 px-4 py-20 sm:px-6" style="background:var(--green-deep)">
+    <div class="mx-auto max-w-6xl">
+      <div class="text-center reveal-scale">
+        <p class="mb-3 text-xs font-bold uppercase tracking-widest" style="color:var(--green-cta)">Ready to clear the clutter?</p>
+        <h1 class="mb-6 text-3xl font-black leading-tight text-white sm:text-4xl">Get Your Free Quote</h1>
       </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-4 reveal-stagger">
+        <div class="rounded-2xl border border-white/10 bg-white/10 p-5 reveal-up"><h2 class="text-lg font-black text-white">Request a Callback</h2><p class="mt-2 text-sm leading-6 text-green-100">Complete our enquiry form and our friendly team will contact you to discuss your rubbish removal requirements.</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/10 p-5 reveal-up"><h2 class="text-lg font-black text-white">Contact Us</h2><p class="mt-2 text-sm leading-6 text-green-100">Whether you need a household clean-up, commercial waste removal, green waste collection, or builders waste removal, we're ready to help.</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/10 p-5 reveal-up"><h2 class="text-lg font-black text-white">Book Today</h2><p class="mt-2 text-sm leading-6 text-green-100">Book your rubbish removal service today and enjoy fast response times, competitive pricing, and professional service.</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/10 p-5 reveal-up"><h2 class="text-lg font-black text-white">Call Now</h2><p class="mt-2 text-sm leading-6 text-green-100">Contact Hard Rubbish Collection South Yarra today for a free quote and let our experienced team take care of the heavy lifting while you enjoy a cleaner, clutter-free property.</p></div>
+      </div>
+      <div class="mt-8 text-center">
+        <a href="#quote" class="cta-pop inline-flex items-center justify-center rounded-xl px-10 py-4 text-lg font-black shadow-xl transition-all hover:brightness-110" style="background:var(--green-cta);color:#052e16">Request My Quote</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-gray-950 px-4 py-10 text-gray-300 sm:px-6">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <div class="font-black text-white">Hard Rubbish Collection South Yarra</div>
+      <p class="mt-2 text-sm text-gray-400">Rubbish removal for South Yarra and surrounding suburbs.</p>
+    </div>
+    <div class="flex flex-wrap gap-4 text-sm">
+      <a href="#services" class="hover:text-white">Services</a>
+      <a href="#process" class="hover:text-white">Process</a>
+      <a href="#pricing" class="hover:text-white">Pricing</a>
+      <a href="#areas" class="hover:text-white">Areas</a>
+      <a href="#faq" class="hover:text-white">FAQ</a>
+      <a href="#quote" class="hover:text-white">Quote</a>
     </div>
   </div>
-</section>
-
-
-<!-- ============================================================
-     FOOTER
-============================================================ -->
-<footer id="contact" class="py-14 px-4 sm:px-6 bg-gray-950 text-gray-300">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 reveal-stagger">
-
-    <!-- Brand + contact -->
-    <div class="reveal-up">
-      <div class="flex items-center gap-2 mb-4">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--green-brand)">
-          <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-        </div>
-        <span class="font-black text-white">Hard Rubbish Collection South Yarra</span>
-      </div>
-      <p class="text-sm text-gray-400 mb-5 leading-relaxed">South Yarra's most trusted same-day rubbish removal service. Fast, fair, and fully insured since 2017.</p>
-      <div class="space-y-2 text-sm">
-        <div class="flex items-center gap-2"><span>📞</span><a href="tel:0412345678" class="text-green-400 font-bold hover:text-green-300">04 12 345 678</a></div>
-        <div class="flex items-center gap-2"><span>✉️</span><a href="mailto:hello@clearout.com.au" class="hover:text-white">hello@clearout.com.au</a></div>
-        <div class="flex items-center gap-2"><span>📍</span><span>South Yarra, VIC 3141</span></div>
-        <div class="flex items-center gap-2"><span>🕐</span><span>Mon–Sun · 6am – 8pm</span></div>
-      </div>
-    </div>
-
-    <!-- Service areas -->
-    <div class="reveal-up">
-      <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Service Areas</h4>
-      <div class="grid grid-cols-2 gap-1 text-sm">
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">South Yarra</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Prahran</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Toorak</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">St Kilda</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Richmond</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Windsor</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Armadale</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Malvern</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Hawthorn</a>
-        <a href="#" class="text-gray-400 hover:text-white transition-colors py-0.5">Caulfield</a>
-      </div>
-      <a href="#" class="text-xs mt-3 inline-block" style="color:var(--green-cta)">View all 40+ suburbs →</a>
-    </div>
-
-    <!-- Compact quote form -->
-    <div class="reveal-up">
-      <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Quick Quote</h4>
-      <div class="space-y-3">
-        <input type="text" placeholder="Your name" class="w-full px-3 py-2.5 text-sm rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500" />
-        <input type="tel" placeholder="Phone number" class="w-full px-3 py-2.5 text-sm rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500" />
-        <select class="w-full px-3 py-2.5 text-sm rounded-lg bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
-          <option value="">Service type…</option>
-          <option>General Rubbish</option>
-          <option>Furniture & Appliances</option>
-          <option>Green Waste & Garden</option>
-          <option>E-Waste Disposal</option>
-          <option>Deceased Estate</option>
-          <option>Office & Commercial</option>
-        </select>
-        <button class="cta-pop w-full py-3 rounded-lg font-bold text-sm transition-all hover:brightness-110" style="background:var(--green-cta);color:#052e16">
-          Request Quote →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-    <p>© 2026 Hard Rubbish Collection South Yarra · ABN 12 345 678 901</p>
-    <div class="flex gap-5">
-      <a href="#" class="hover:text-white">Privacy Policy</a>
-      <a href="#" class="hover:text-white">Terms of Service</a>
-      <a href="#" class="hover:text-white">Sitemap</a>
-    </div>
+  <div class="mx-auto mt-8 max-w-7xl border-t border-gray-800 pt-6 text-xs text-gray-500">
+    <p>&copy; 2026 Hard Rubbish Collection South Yarra.</p>
   </div>
 </footer>
 
-
-<!-- ============================================================
-     STICKY FLOATING CALL BUTTON
-============================================================ -->
-<div class="fixed bottom-8 right-5 z-50 hidden md:flex flex-col items-center gap-1" id="floatingCallBtn">
-  <a href="tel:0412345678" class="relative flex items-center justify-center w-16 h-16 rounded-full text-white shadow-xl hover:scale-105 transition-transform pulse-ring" style="background:var(--green-brand)">
-    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
-  </a>
-  <span class="text-xs font-bold px-2 py-0.5 rounded-full text-white" style="background:var(--green-deep)">Call Now</span>
+<div id="mobileBar" class="fixed bottom-0 left-0 right-0 z-50 flex border-t border-gray-200 bg-white shadow-xl md:hidden">
+  <a href="#quote" class="cta-pop flex-1 py-4 text-center text-sm font-bold text-white" style="background:var(--green-brand)">Get Quote</a>
+  <a href="#services" class="cta-pop flex-1 border-l border-gray-100 py-4 text-center text-sm font-bold" style="color:var(--green-deep);background:var(--green-light)">Services</a>
 </div>
-
-
-<!-- ============================================================
-     MOBILE STICKY BOTTOM BAR
-============================================================ -->
-<div id="mobileBar" class="fixed bottom-0 left-0 right-0 z-50 md:hidden flex border-t border-gray-200 shadow-xl" style="background:white">
-  <a href="tel:0412345678" class="cta-pop flex-1 flex items-center justify-center gap-2 py-4 font-bold text-white text-sm" style="background:var(--green-brand)">
-    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
-    Call Now
-  </a>
-  <a href="#quote" class="cta-pop flex-1 flex items-center justify-center gap-2 py-4 font-bold text-sm border-l border-gray-100" style="color:var(--green-deep);background:var(--green-light)">
-    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-    Get Quote
-  </a>
-</div>
-
-<!-- Mobile bar spacing -->
 <div class="h-16 md:hidden"></div>
 
-
-<!-- ============================================================
-     JAVASCRIPT
-============================================================ -->
 <script>
-  // Quote calculator
-  const prices = {
-    ute: ['$149', '$249'],
-    half: ['$280', '$420'],
-    full: ['$480', '$680'],
-    truck: ['$780', '$1,200'],
-  };
-
-  function updatePrice() {
-    const selected = document.querySelector('input[name="load"]:checked');
-    const display = document.getElementById('priceDisplay');
-    const range = document.getElementById('priceRange');
-    if (selected) {
-      const p = prices[selected.value];
-      range.textContent = `${p[0]} – ${p[1]}`;
-      display.classList.remove('hidden');
-    }
-  }
-
-  // Header shadow on scroll
-  window.addEventListener('scroll', () => {
-    const header = document.getElementById('siteHeader');
-    if (window.scrollY > 20) {
-      header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
-    } else {
-      header.style.boxShadow = '';
-    }
+  window.addEventListener("scroll", () => {
+    const header = document.getElementById("siteHeader");
+    if (!header) return;
+    header.style.boxShadow = window.scrollY > 20 ? "0 4px 20px rgba(0,0,0,0.08)" : "";
   });
-
-  // Scroll reveal animations
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealEls = document.querySelectorAll('.reveal-up, .reveal-scale, .reveal-left, .reveal-right');
-
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.16,
-      rootMargin: '0px 0px -70px 0px'
-    });
-
-    revealEls.forEach(el => revealObserver.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('is-visible'));
-  }
 </script>
 </body>
 </html>
