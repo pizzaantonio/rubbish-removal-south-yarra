@@ -9,3 +9,8 @@ dist/
 *.log
 *.tmp
 *.docx
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
